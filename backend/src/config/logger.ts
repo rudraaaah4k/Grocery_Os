@@ -1,30 +1,42 @@
+import pino from 'pino';
 import { IS_PROD } from './env';
 
-type LogLevel = 'info' | 'warn' | 'error' | 'debug';
-
-function formatMessage(level: LogLevel, message: string, meta?: Record<string, unknown>): string {
-  const timestamp = new Date().toISOString();
-  if (IS_PROD) {
-    return JSON.stringify({ timestamp, level, message, ...meta });
+const pinoLogger = pino({
+  level: IS_PROD ? 'info' : 'debug',
+  transport: IS_PROD
+    ? undefined
+    : {
+        target: 'pino-pretty',
+        options: {
+          colorize: true,
+          translateTime: 'SYS:standard',
+        },
+      },
+  formatters: {
+    level: (label) => {
+      return { level: label.toUpperCase() };
+    },
   }
-  const metaStr = meta ? ` ${JSON.stringify(meta)}` : '';
-  return `[${timestamp}] ${level.toUpperCase()}: ${message}${metaStr}`;
-}
+});
+
+export const rawLogger = pinoLogger;
 
 export const logger = {
   info(message: string, meta?: Record<string, unknown>) {
-    console.log(formatMessage('info', message, meta));
+    if (meta) pinoLogger.info(meta, message);
+    else pinoLogger.info(message);
   },
   warn(message: string, meta?: Record<string, unknown>) {
-    console.warn(formatMessage('warn', message, meta));
+    if (meta) pinoLogger.warn(meta, message);
+    else pinoLogger.warn(message);
   },
   error(message: string, meta?: Record<string, unknown>) {
-    console.error(formatMessage('error', message, meta));
+    if (meta) pinoLogger.error(meta, message);
+    else pinoLogger.error(message);
   },
   debug(message: string, meta?: Record<string, unknown>) {
-    if (!IS_PROD) {
-      console.debug(formatMessage('debug', message, meta));
-    }
+    if (meta) pinoLogger.debug(meta, message);
+    else pinoLogger.debug(message);
   },
 };
 
