@@ -102,9 +102,7 @@ export async function login(req: Request, res: Response, next: NextFunction) {
       throw createError('Your account has been deactivated. Contact support.', 403);
     }
 
-    if (!user.emailVerified) {
-      throw createError('Please verify your email address to log in', 403);
-    }
+    // Email verification is advisory, not blocking (Phase 11)
 
     const valid = await comparePassword(password, user.passwordHash);
     if (!valid) {

@@ -113,23 +113,6 @@ export default function AdminLayout() {
         </div>
       </aside>
 
-      {/* Main Content */}
-      <main className="flex-1 lg:pl-64 flex flex-col min-h-screen">
-        {subscription && subscription.status !== 'active' && subscription.status !== 'pending' && user?.role === 'ADMIN' && (
-          <div className="bg-red-50 dark:bg-red-900/30 p-4 border-b border-red-200 dark:border-red-800">
-            <div className="flex items-center justify-between max-w-7xl mx-auto">
-              <div className="flex items-center gap-3">
-                <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
-                <p className="text-sm font-medium text-red-800 dark:text-red-200">
-                  Your platform subscription is {subscription.status}. Some features and order fulfillment may be restricted.
-                </p>
-              </div>
-              <Link to="/admin/billing" className="text-sm font-bold text-red-700 dark:text-red-300 hover:underline">
-                Update Billing →
-              </Link>
-            </div>
-          </div>
-        )}
 
       {/* Mobile sidebar overlay */}
       <AnimatePresence>
@@ -181,6 +164,21 @@ export default function AdminLayout() {
 
       {/* Main content */}
       <div className="flex-1 lg:ml-64 flex flex-col min-h-screen">
+        {subscription && subscription.status !== 'active' && subscription.status !== 'pending' && user?.role === 'ADMIN' && (
+          <div className="bg-red-50 dark:bg-red-900/30 p-4 border-b border-red-200 dark:border-red-800 z-30 relative">
+            <div className="flex items-center justify-between max-w-7xl mx-auto">
+              <div className="flex items-center gap-3">
+                <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
+                <p className="text-sm font-medium text-red-800 dark:text-red-200">
+                  Your platform subscription is {subscription.status}. Some features and order fulfillment may be restricted.
+                </p>
+              </div>
+              <Link to="/admin/billing" className="text-sm font-bold text-red-700 dark:text-red-300 hover:underline">
+                Update Billing →
+              </Link>
+            </div>
+          </div>
+        )}
         {/* Header */}
         <header className="h-16 bg-surface/80 backdrop-blur-xl border-b border-border flex items-center justify-between px-4 lg:px-8 sticky top-0 z-20">
           <div className="flex items-center gap-4">

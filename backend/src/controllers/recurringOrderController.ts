@@ -13,7 +13,7 @@ export async function getMySubscriptions(req: Request, res: Response, next: Next
     const storeId = await getStoreIdForUser(req.user!);
     const subscriptions = await prisma.recurringOrder.findMany({
       where: {
-        userId: req.user!.id,
+        userId: req.user!.userId,
         storeId,
       },
       orderBy: { createdAt: 'desc' },
@@ -61,7 +61,7 @@ export async function createSubscription(req: Request, res: Response, next: Next
 
     const subscription = await prisma.recurringOrder.create({
       data: {
-        userId: req.user!.id,
+        userId: req.user!.userId,
         storeId,
         label,
         items,
@@ -88,7 +88,7 @@ export async function updateSubscription(req: Request, res: Response, next: Next
     const { isActive, label } = req.body;
 
     const existing = await prisma.recurringOrder.findFirst({
-      where: { id, userId: req.user!.id },
+      where: { id, userId: req.user!.userId },
     });
 
     if (!existing) {
@@ -118,7 +118,7 @@ export async function deleteSubscription(req: Request, res: Response, next: Next
     const { id } = req.params;
 
     const existing = await prisma.recurringOrder.findFirst({
-      where: { id, userId: req.user!.id },
+      where: { id, userId: req.user!.userId },
     });
 
     if (!existing) {

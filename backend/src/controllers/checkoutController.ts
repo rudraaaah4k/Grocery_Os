@@ -192,7 +192,6 @@ export async function checkout(req: Request, res: Response, next: NextFunction) 
             create: lineItems.map((li) => ({
               variantId: li.variantId,
               variantName: li.variantName,
-              productId: li.productId,
               productName: li.productName,
               unitPrice: li.unitPrice,
               quantity: li.quantity,

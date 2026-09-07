@@ -74,17 +74,17 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/products">
+              <a href="#featured">
                 <Button size="lg" className="group">
                   Shop Now
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
-              </Link>
-              <Link to="#categories">
+              </a>
+              <a href="#categories">
                 <Button variant="outline" size="lg">
                   Browse Categories
                 </Button>
-              </Link>
+              </a>
             </div>
 
             {/* Stats */}

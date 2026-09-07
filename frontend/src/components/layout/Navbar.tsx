@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShoppingCart, Menu, X, Sun, Moon, User, LogOut, LayoutDashboard, ChevronDown } from 'lucide-react';
+import { ShoppingCart, ShoppingBag, Package, Menu, X, Sun, Moon, User, LogOut, LayoutDashboard, ChevronDown } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useCart } from '../../context/CartContext';
@@ -24,10 +24,10 @@ export default function Navbar() {
 
   const navLinks = [
     { label: 'Home', href: '/' },
-    { label: 'Products', href: '/products' },
-    { label: 'Categories', href: '/categories' },
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Products', href: '/#featured' },
+    { label: 'Categories', href: '/#categories' },
+    { label: 'About', href: '/#about' },
+    { label: 'Contact', href: '/#contact' },
   ];
 
   return (
@@ -53,13 +53,23 @@ export default function Navbar() {
           {/* Desktop nav */}
           <div className="hidden lg:flex items-center gap-1">
             {navLinks.map(link => (
-              <Link
-                key={link.label}
-                to={link.href}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-xl hover:bg-muted"
-              >
-                {link.label}
-              </Link>
+              link.href.startsWith('/#') ? (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-xl hover:bg-muted"
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link
+                  key={link.label}
+                  to={link.href}
+                  className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-xl hover:bg-muted"
+                >
+                  {link.label}
+                </Link>
+              )
             ))}
           </div>
 
@@ -73,6 +83,16 @@ export default function Navbar() {
             >
               {resolvedTheme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
+
+            {isAuthenticated && (
+              <Link
+                to="/account"
+                className="hidden lg:flex items-center gap-2 p-2.5 rounded-xl hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
+                aria-label="My Orders"
+              >
+                <Package className="w-5 h-5" />
+              </Link>
+            )}
 
             {/* Cart */}
             <Link
@@ -136,6 +156,14 @@ export default function Navbar() {
                         className="flex items-center gap-2.5 px-3 py-2 text-sm hover:bg-muted transition-colors"
                         onClick={() => setIsProfileOpen(false)}
                       >
+                        <ShoppingBag className="w-4 h-4" />
+                        My Orders
+                      </Link>
+                      <Link
+                        to="/account"
+                        className="flex items-center gap-2.5 px-3 py-2 text-sm hover:bg-muted transition-colors"
+                        onClick={() => setIsProfileOpen(false)}
+                      >
                         <User className="w-4 h-4" />
                         My Account
                       </Link>
@@ -184,14 +212,25 @@ export default function Navbar() {
           >
             <div className="container-custom py-4 space-y-1">
               {navLinks.map(link => (
-                <Link
-                  key={link.label}
-                  to={link.href}
-                  className="block px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted rounded-xl transition-colors"
-                  onClick={() => setIsMobileOpen(false)}
-                >
-                  {link.label}
-                </Link>
+                link.href.startsWith('/#') ? (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className="block px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted rounded-xl transition-colors"
+                    onClick={() => setIsMobileOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={link.label}
+                    to={link.href}
+                    className="block px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted rounded-xl transition-colors"
+                    onClick={() => setIsMobileOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                )
               ))}
               <div className="pt-3 border-t border-border mt-3 space-y-2">
                 {isAuthenticated ? (
@@ -201,6 +240,12 @@ export default function Navbar() {
                         <Button variant="outline" className="w-full">Dashboard</Button>
                       </Link>
                     )}
+                    <Link to="/account?tab=orders" onClick={() => setIsMobileOpen(false)}>
+                      <Button variant="outline" className="w-full">My Orders</Button>
+                    </Link>
+                    <Link to="/account" onClick={() => setIsMobileOpen(false)}>
+                      <Button variant="outline" className="w-full">My Account</Button>
+                    </Link>
                     <Button variant="destructive" className="w-full" onClick={() => { logout(); setIsMobileOpen(false); }}>
                       Sign Out
                     </Button>

@@ -27,7 +27,7 @@ export default function FeaturedProducts() {
     new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(price);
 
   return (
-    <section className="py-20 bg-muted/30">
+    <section id="featured" className="py-20 bg-muted/30">
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -43,9 +43,6 @@ export default function FeaturedProducts() {
               Handpicked fresh favorites at great prices
             </p>
           </div>
-          <Link to="/products" className="hidden md:block">
-            <Button variant="outline" size="sm">View All →</Button>
-          </Link>
         </motion.div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
@@ -70,13 +67,23 @@ export default function FeaturedProducts() {
                     <div className="group rounded-2xl bg-surface border border-border overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-primary-500/10 hover:-translate-y-1">
                       {/* Image placeholder */}
                       <Link to={`/products/${product.slug}`} className="block relative">
-                        <div className="aspect-[4/3] bg-gradient-to-br from-primary-100 to-primary-50 dark:from-primary-900/30 dark:to-primary-800/20 flex items-center justify-center text-5xl">
-                          {product.category?.slug === 'fruits-vegetables' ? '🥬' :
-                           product.category?.slug === 'dairy-eggs' ? '🥛' :
-                           product.category?.slug === 'bakery-bread' ? '🍞' :
-                           product.category?.slug === 'pantry-staples' ? '🫙' :
-                           product.category?.slug === 'snacks-beverages' ? '☕' :
-                           product.category?.slug === 'meat-seafood' ? '🥩' : '🛒'}
+                        <div className="aspect-[4/3] bg-gradient-to-br from-primary-100 to-primary-50 dark:from-primary-900/30 dark:to-primary-800/20 flex items-center justify-center overflow-hidden">
+                          {product.imageUrl || (product.images && product.images.length > 0) ? (
+                            <img 
+                              src={product.imageUrl || product.images[0]} 
+                              alt={product.name}
+                              className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500 bg-white" 
+                            />
+                          ) : (
+                            <span className="text-5xl">
+                              {product.category?.slug === 'fruits-vegetables' ? '🥬' :
+                               product.category?.slug === 'dairy-eggs' ? '🥛' :
+                               product.category?.slug === 'bakery-bread' ? '🍞' :
+                               product.category?.slug === 'pantry-staples' ? '🫙' :
+                               product.category?.slug === 'snacks-beverages' ? '☕' :
+                               product.category?.slug === 'meat-seafood' ? '🥩' : '🛒'}
+                            </span>
+                          )}
                         </div>
                         {hasDiscount && (
                           <div className="absolute top-3 left-0">
@@ -138,11 +145,6 @@ export default function FeaturedProducts() {
               })}
         </div>
 
-        <div className="mt-8 text-center md:hidden">
-          <Link to="/products">
-            <Button variant="outline">View All Products →</Button>
-          </Link>
-        </div>
       </div>
     </section>
   );

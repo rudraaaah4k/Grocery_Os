@@ -153,12 +153,29 @@ async function main() {
       },
     });
 
+    // Create default variant if it doesn't exist
+    let variant = await prisma.productVariant.findFirst({
+      where: { productId: product.id }
+    });
+    if (!variant) {
+      variant = await prisma.productVariant.create({
+        data: {
+          productId: product.id,
+          name: 'Default',
+          sku: `${p.slug}-default`,
+          price: productFields.price,
+          compareAtPrice: productFields.compareAtPrice,
+          costPrice: productFields.costPrice,
+        },
+      });
+    }
+
     // Create inventory record
     await prisma.inventory.upsert({
-      where: { productId: product.id },
+      where: { variantId: variant.id },
       update: { quantityInStock: stock },
       create: {
-        productId: product.id,
+        variantId: variant.id,
         quantityInStock: stock,
         reorderLevel: 10,
       },
