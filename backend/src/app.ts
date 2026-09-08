@@ -23,8 +23,15 @@ if (process.env.SENTRY_DSN) {
 const app = express();
 
 // ──── Middleware ────
+const allowedOrigins = FRONTEND_URL.split(',').map(url => url.trim());
 app.use(cors({
-  origin: FRONTEND_URL,
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
 }));
 
@@ -43,6 +50,11 @@ app.use('/uploads', express.static('uploads'));
 
 // ──── API Routes ────
 app.use('/api', routes);
+
+// ──── Root Route ────
+app.get('/', (_req, res) => {
+  res.send('GroceryOS Backend is running. Access API at /api or /health');
+});
 
 // ──── Health check ────
 app.get('/health', (_req, res) => {
