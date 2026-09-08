@@ -48,7 +48,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
         if (!slug) {
           const hostname = window.location.hostname;
-          if (hostname !== 'localhost' && !hostname.startsWith('www.')) {
+          if (
+            hostname !== 'localhost' && 
+            !hostname.startsWith('www.') &&
+            !hostname.endsWith('.vercel.app') &&
+            !hostname.endsWith('.onrender.com')
+          ) {
             // e.g. "fresh-mart.groceryos.com" -> "fresh-mart"
             const parts = hostname.split('.');
             if (parts.length > 2) {
